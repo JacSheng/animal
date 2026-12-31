@@ -1,0 +1,41 @@
+{% extends "animals/base.html" %}
+
+{% block title %}Animal REST API{% endblock %}
+
+{% block content %}
+<h2>Animal Conservation REST API</h2>
+<p>A RESTful web service for 8,296 animal species: taxonomy, conservation status,
+   population trend, continents, biomes and traits. Every endpoint returns JSON.</p>
+
+<div class="card">
+  <h3>Endpoints</h3>
+  {% for e in endpoints %}
+  <div class="endpoint">
+    <span class="method method-{{ e.method }}">{{ e.method }}</span>
+    <code>{{ e.pattern }}</code> &ndash; {{ e.text }}<br>
+    <a href="{{ e.url }}">{{ request.scheme }}://{{ request.get_host }}{{ e.url }}</a>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h3>Other pages</h3>
+  <p><a href="{% url 'swagger_ui' %}">Swagger API documentation</a> &middot;
+     <a href="{% url 'animals:animal_list' %}">Browse animals (HTML pages)</a> &middot;
+     <a href="/admin/">Django admin site</a></p>
+</div>
+
+<div class="card">
+  <h3>Run information</h3>
+  <dl class="info">
+    <dt>Python version</dt><dd>{{ python_version }}</dd>
+    <dt>Django version</dt><dd>{{ django_version }}</dd>
+    <dt>Operating system</dt><dd>{{ operating_system }}</dd>
+    <dt>Packages</dt>
+    <dd>{% for name, version in packages %}{{ name }} {{ version }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd>
+    <dt>Database</dt><dd>SQLite3 (db.sqlite3)</dd>
+    <dt>Admin username</dt><dd><code>{{ admin_username }}</code></dd>
+    <dt>Admin password</dt><dd><code>{{ admin_password }}</code></dd>
+  </dl>
+</div>
+{% endblock %}

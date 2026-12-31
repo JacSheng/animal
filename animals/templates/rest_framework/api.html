@@ -1,0 +1,58 @@
+{% extends "rest_framework/base.html" %}
+{% comment %}
+  Overrides DRF's page template so every endpoint page uses the same green
+  style as the home page and has a top bar with a one-click "Home" button.
+  (The app "animals" is listed before "rest_framework" in INSTALLED_APPS,
+  which makes Django pick this file instead of DRF's own api.html.)
+{% endcomment %}
+
+{% block title %}{% if name %}{{ name }} – {% endif %}Animal REST API{% endblock %}
+
+{% block style %}
+  {{ block.super }}
+  <style>
+    body { background: #f5f7f5; color: #222; font-family: Arial, sans-serif; }
+    a, body a { color: #2e6b3f; }
+    body a:hover { color: #1f4a2b; }
+
+    /* top bar: stays visible while the page is scrolled */
+    .site-nav { position: sticky; top: 0; z-index: 1030; background: #2e6b3f;
+                padding: 10px 32px; display: flex; justify-content: space-between;
+                align-items: center; flex-wrap: wrap; gap: 8px; }
+    .site-nav a, body .site-nav a { color: #fff; text-decoration: none; }
+    .site-nav .brand { font-size: 20px; font-weight: bold; }
+    .site-nav .links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .site-nav .links a { font-size: 14px; padding: 5px 11px; border-radius: 4px; }
+    .site-nav .links a:hover, .site-nav .links a.active { background: rgba(255, 255, 255, 0.2); }
+    .site-nav .links a.home-button { background: #fff; color: #2e6b3f; font-weight: bold; }
+    body .site-nav .links a.home-button { color: #2e6b3f; }
+
+    /* buttons, breadcrumb and panels in the site colours */
+    .btn-primary, .btn-primary:hover, .btn-primary:focus { background: #2e6b3f; border-color: #2e6b3f; }
+    .breadcrumb { background: #fff; border-radius: 6px; }
+    .page-header h1 { font-size: 26px; }
+    .well, .panel, .request-info, .response-info { border-radius: 8px; }
+    pre.prettyprint { background: #fff; border-color: #e3e8e3; }
+  </style>
+{% endblock %}
+
+{% block navbar %}
+  {% url 'home' as home_url %}
+  {% url 'api_group_risk' as risk_url %}
+  {% url 'api_dangerous_biomes' as dangerous_url %}
+  {% url 'api_animal_search' as search_url %}
+  {% url 'api_animal_list' as list_url %}
+  {% url 'api_animal_detail' pk=1 as modify_url %}
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="{{ home_url }}">Animal Database</a>
+    <div class="links">
+      <a class="home-button" href="{{ home_url }}">&#8962; Home</a>
+      <a href="{{ list_url }}"{% if request.path == list_url %} class="active"{% endif %}>Animals</a>
+      <a href="{{ search_url }}"{% if request.path == search_url %} class="active"{% endif %}>Search</a>
+      <a href="{{ risk_url }}"{% if request.path == risk_url %} class="active"{% endif %}>Risk</a>
+      <a href="{{ dangerous_url }}"{% if request.path == dangerous_url %} class="active"{% endif %}>Dangerous biomes</a>
+      <a href="{{ modify_url }}" title="Example: animal 1. Change the ID in the address to open another animal."{% if request.resolver_match.url_name == 'api_animal_detail' %} class="active"{% endif %}>Modify</a>
+      <a href="/admin/">Admin</a>
+    </div>
+  </nav>
+{% endblock %}

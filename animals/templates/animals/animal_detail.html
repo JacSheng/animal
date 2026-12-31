@@ -1,0 +1,55 @@
+{% extends "animals/base.html" %}
+
+{% block title %}{{ animal.name }}{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'animals:animal_list' %}">&laquo; Back to list</a></p>
+
+<h2>{{ animal.name }}</h2>
+
+<div class="card">
+  <h3>Conservation</h3>
+  <p>
+    Status:
+    <span class="badge status-{{ animal.status.code }}">{{ animal.status.name }} ({{ animal.status.code }})</span>
+  </p>
+  <p>Population trend: <strong>{{ animal.population_trend }}</strong></p>
+</div>
+
+<div class="card">
+  <h3>Classification</h3>
+  <ul class="taxonomy">
+    <li><span>Class</span> {{ animal.genus.family.order.animal_class.name }}</li>
+    <li><span>Order</span> {{ animal.genus.family.order.name }}</li>
+    <li><span>Family</span> {{ animal.genus.family.name }}</li>
+    <li><span>Genus</span> {{ animal.genus.name }}</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Continents</h3>
+  {% for c in animal.continents.all %}
+    <span class="badge">{{ c.name }}</span>
+  {% empty %}
+    <em>No data</em>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h3>Biomes</h3>
+  {% for b in animal.biomes.all %}
+    <span class="badge">{{ b.name }}</span>
+  {% empty %}
+    <em>No data</em>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h3>Traits</h3>
+  {% for t in animal.traits.all %}
+    <span class="badge">{{ t.name }}</span>
+  {% empty %}
+    <em>No data</em>
+  {% endfor %}
+</div>
+{% endblock %}

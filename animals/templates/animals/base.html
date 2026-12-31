@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Animal Database{% endblock %}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f5f7f5; color: #222; }
+    header { background: #2e6b3f; color: #fff; padding: 16px 32px; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    header a { color: #fff; text-decoration: none; font-size: 22px; font-weight: bold; }
+    header nav a { font-size: 15px; font-weight: normal; margin-left: 18px; }
+    main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+    a { color: #2e6b3f; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #e3e8e3; text-align: left; }
+    th { background: #e8f0e9; }
+    .badge { display: inline-block; padding: 2px 8px; margin: 1px; border-radius: 10px;
+             background: #dcebdd; font-size: 13px; }
+    .status-CR, .status-EN { background: #f5c6c6; }
+    .status-VU { background: #fde3b5; }
+    .status-NT { background: #fff3b0; }
+    .status-LC { background: #cfe8cf; }
+    .card { background: #fff; padding: 20px 24px; border-radius: 8px; margin-bottom: 16px; }
+    .card h3 { margin-top: 0; }
+    .taxonomy { list-style: none; padding: 0; margin: 0; }
+    .taxonomy li { padding: 4px 0; }
+    .taxonomy li span { display: inline-block; width: 80px; color: #666; }
+    .endpoint { margin-bottom: 18px; }
+    .method { display: inline-block; min-width: 52px; text-align: center; padding: 2px 6px;
+              border-radius: 4px; color: #fff; font-size: 12px; font-weight: bold; background: #2e6b3f; }
+    .method-POST { background: #b5651d; }
+    code { background: #eef2ee; padding: 1px 5px; border-radius: 3px; }
+    dl.info dt { font-weight: bold; float: left; width: 160px; clear: left; }
+    dl.info dd { margin: 0 0 6px 160px; }
+    .pagination { margin: 20px 0; text-align: center; }
+    .pagination a { margin: 0 6px; color: #2e6b3f; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="{% url 'home' %}">Animal Database</a>
+    <nav>
+      <a href="{% url 'home' %}">API home</a>
+      <a href="{% url 'animals:animal_list' %}">Browse animals</a>
+      <a href="/admin/">Admin</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
